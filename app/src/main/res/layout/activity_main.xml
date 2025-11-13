@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_background">
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/titleLoanPing"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="LoanPing"
+        android:textColor="#FFFFFF"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="40dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Input Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/inputCardLoanPing"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp"
+        android:layout_marginTop="28dp"
+        app:cardCornerRadius="24dp"
+        app:cardBackgroundColor="#FFFFFF"
+        app:cardElevation="6dp"
+        app:layout_constraintTop_toBottomOf="@id/titleLoanPing"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:gravity="center_horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Lender / Borrower Name"
+                android:textSize="16sp"
+                android:textColor="#EF6C00"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/inputPerson"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Enter name"
+                android:background="@drawable/rounded_input"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:inputType="textPersonName"
+                android:layout_marginBottom="12dp"
+                android:padding="10dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Amount"
+                android:textSize="16sp"
+                android:textColor="#EF6C00"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/inputAmount"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:hint="Enter amount"
+                android:background="@drawable/rounded_input"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:inputType="numberDecimal"
+                android:layout_marginBottom="16dp"
+                android:padding="10dp"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnAddReminder"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="ADD REMINDER"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/blue_gradient"
+                android:textSize="18sp"
+                android:layout_marginTop="18dp"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Reminder List Card -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardReminderList"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginStart="22dp"
+        android:layout_marginEnd="22dp"
+        android:layout_marginBottom="20dp"
+        app:cardCornerRadius="18dp"
+        app:cardBackgroundColor="#FCE4EC"
+        app:layout_constraintTop_toBottomOf="@id/inputCardLoanPing"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="22dp"
+
+            android:gravity="center_horizontal"
+            android:layout_gravity="fill_vertical">
+
+            <TextView
+                android:id="@+id/textReminderTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Reminders"
+                android:textColor="#C2185B"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Make the reminder list fill and scroll in remaining space -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/listReminders"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:scrollbars="vertical"/>
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnResetReminders"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="RESET ALL"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/restart"
+                android:textSize="18sp"
+                android:layout_marginTop="20dp"/>
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</androidx.constraintlayout.widget.ConstraintLayout>
